@@ -11,6 +11,11 @@ import About from "./pages/About";
 import Riwayat from "./pages/Riwayat";
 import Tools from "./pages/Tools";
 import Profil from "./pages/Profil";
+import CatatanRamadhan from "./pages/CatatanRamadhan";
+import KalenderRamadhan from "./pages/KalenderRamadhan";
+import FaseRamadhan from "./pages/FaseRamadhan";
+import Statistik from "./pages/Statistik";
+import RingkasanPerjalanan from "./pages/RingkasanPerjalanan";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,6 +49,11 @@ const App = () => {
             <Route path="/tools" element={<Tools />} />
             <Route path="/profil" element={<Profil />} />
             <Route path="/about" element={<About />} />
+            <Route path="/catatan" element={<CatatanRamadhan />} />
+            <Route path="/kalender" element={<KalenderRamadhan />} />
+            <Route path="/fase" element={<FaseRamadhan />} />
+            <Route path="/statistik" element={<Statistik />} />
+            <Route path="/ringkasan" element={<RingkasanPerjalanan />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
