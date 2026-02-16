@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { getProfile } from "@/lib/storage";
 import Onboarding from "@/components/Onboarding";
 import Index from "./pages/Index";
+import About from "./pages/About";
 import Riwayat from "./pages/Riwayat";
 import Tools from "./pages/Tools";
 import Profil from "./pages/Profil";
@@ -42,6 +43,7 @@ const App = () => {
             <Route path="/riwayat" element={<Riwayat />} />
             <Route path="/tools" element={<Tools />} />
             <Route path="/profil" element={<Profil />} />
+            <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
