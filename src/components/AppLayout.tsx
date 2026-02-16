@@ -1,6 +1,9 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Flame, LayoutDashboard, History, Plus, Wrench, User } from "lucide-react";
+import { Flame, LayoutDashboard, History, Plus, Wrench, User, Menu, X, Moon, Sun, Trash2, Info, MessageCircle } from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Switch } from "@/components/ui/switch";
+import { Separator } from "@/components/ui/separator";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -15,9 +18,24 @@ const navItems = [
   { path: "/profil", icon: User, label: "Profil" },
 ];
 
+const drawerMenuItems = [
+  { path: "/", icon: LayoutDashboard, label: "Dashboard" },
+  { path: "/riwayat", icon: History, label: "Riwayat" },
+  { path: "/tools", icon: Wrench, label: "Tools" },
+  { path: "/profil", icon: User, label: "Profil" },
+  { path: "/about", icon: Info, label: "Tentang Developer" },
+];
+
 const AppLayout = ({ children, onFabClick }: AppLayoutProps) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  const handleNavigate = (path: string) => {
+    navigate(path);
+    setDrawerOpen(false);
+  };
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -28,7 +46,80 @@ const AppLayout = ({ children, onFabClick }: AppLayoutProps) => {
             <Flame className="w-6 h-6 text-accent animate-lantern-glow" />
             <span className="font-extrabold text-lg text-accent">Ramadhan Lantern</span>
           </div>
-          <span className="text-xs text-muted-foreground">🌙</span>
+
+          {/* Hamburger Menu */}
+          <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
+            <SheetTrigger asChild>
+              <button className="p-2 rounded-lg hover:bg-secondary transition-colors">
+                <Menu className="w-5 h-5 text-foreground" />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="right" className="bg-card border-border w-72 p-0">
+              <SheetHeader className="p-5 pb-3">
+                <SheetTitle className="text-accent flex items-center gap-2">
+                  <Flame className="w-5 h-5" /> Menu
+                </SheetTitle>
+              </SheetHeader>
+
+              <div className="flex flex-col">
+                {/* Navigation Links */}
+                {drawerMenuItems.map((item) => {
+                  const isActive = location.pathname === item.path;
+                  return (
+                    <button
+                      key={item.path}
+                      onClick={() => handleNavigate(item.path)}
+                      className={`flex items-center gap-3 px-5 py-3 text-sm font-medium transition-colors ${
+                        isActive
+                          ? "text-accent bg-accent/10"
+                          : "text-foreground hover:bg-secondary"
+                      }`}
+                    >
+                      <item.icon className="w-4 h-4" />
+                      {item.label}
+                    </button>
+                  );
+                })}
+
+                <Separator className="my-2 bg-border" />
+
+                {/* Dark Mode Toggle */}
+                <div className="flex items-center justify-between px-5 py-3">
+                  <div className="flex items-center gap-3 text-sm font-medium text-foreground">
+                    {darkMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+                    Mode Gelap
+                  </div>
+                  <Switch
+                    checked={darkMode}
+                    onCheckedChange={setDarkMode}
+                    className="data-[state=checked]:bg-accent"
+                  />
+                </div>
+
+                {/* Reset Data */}
+                <button
+                  onClick={() => handleNavigate("/profil")}
+                  className="flex items-center gap-3 px-5 py-3 text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  Reset Data
+                </button>
+
+                <Separator className="my-2 bg-border" />
+
+                {/* Join Channel */}
+                <a
+                  href="https://whatsapp.com/channel/0029VbBjyjlJ93wa6hwSWa0p"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 px-5 py-3 text-sm font-medium text-accent hover:bg-accent/10 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Join Saluran Developer
+                </a>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
 
