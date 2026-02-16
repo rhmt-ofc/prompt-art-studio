@@ -1,6 +1,10 @@
 import { ReactNode, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Flame, LayoutDashboard, History, Plus, Wrench, User, Menu, X, Moon, Sun, Trash2, Info, MessageCircle } from "lucide-react";
+import {
+  Flame, LayoutDashboard, History, Plus, Wrench, User, Menu,
+  Moon, Sun, Trash2, Info, MessageCircle, BookMarked, CalendarDays,
+  BarChart3, Heart, Map,
+} from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
@@ -23,6 +27,14 @@ const drawerMenuItems = [
   { path: "/riwayat", icon: History, label: "Riwayat" },
   { path: "/tools", icon: Wrench, label: "Tools" },
   { path: "/profil", icon: User, label: "Profil" },
+];
+
+const drawerExtraItems = [
+  { path: "/catatan", icon: BookMarked, label: "Catatan Ramadhan" },
+  { path: "/kalender", icon: CalendarDays, label: "Kalender Ramadhan" },
+  { path: "/statistik", icon: BarChart3, label: "Statistik" },
+  { path: "/fase", icon: Heart, label: "Fase Ramadhan" },
+  { path: "/ringkasan", icon: Map, label: "Ringkasan Perjalanan" },
   { path: "/about", icon: Info, label: "Tentang Developer" },
 ];
 
@@ -37,6 +49,22 @@ const AppLayout = ({ children, onFabClick }: AppLayoutProps) => {
     setDrawerOpen(false);
   };
 
+  const renderMenuItem = (item: typeof drawerMenuItems[0]) => {
+    const isActive = location.pathname === item.path;
+    return (
+      <button
+        key={item.path}
+        onClick={() => handleNavigate(item.path)}
+        className={`flex items-center gap-3 px-5 py-3 text-sm font-medium transition-colors ${
+          isActive ? "text-accent bg-accent/10" : "text-foreground hover:bg-secondary"
+        }`}
+      >
+        <item.icon className="w-4 h-4" />
+        {item.label}
+      </button>
+    );
+  };
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
@@ -46,57 +74,35 @@ const AppLayout = ({ children, onFabClick }: AppLayoutProps) => {
             <Flame className="w-6 h-6 text-accent animate-lantern-glow" />
             <span className="font-extrabold text-lg text-accent">Ramadhan Lantern</span>
           </div>
-
-          {/* Hamburger Menu */}
           <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
             <SheetTrigger asChild>
               <button className="p-2 rounded-lg hover:bg-secondary transition-colors">
                 <Menu className="w-5 h-5 text-foreground" />
               </button>
             </SheetTrigger>
-            <SheetContent side="right" className="bg-card border-border w-72 p-0">
+            <SheetContent side="right" className="bg-card border-border w-72 p-0 overflow-y-auto">
               <SheetHeader className="p-5 pb-3">
                 <SheetTitle className="text-accent flex items-center gap-2">
                   <Flame className="w-5 h-5" /> Menu
                 </SheetTitle>
               </SheetHeader>
-
               <div className="flex flex-col">
-                {/* Navigation Links */}
-                {drawerMenuItems.map((item) => {
-                  const isActive = location.pathname === item.path;
-                  return (
-                    <button
-                      key={item.path}
-                      onClick={() => handleNavigate(item.path)}
-                      className={`flex items-center gap-3 px-5 py-3 text-sm font-medium transition-colors ${
-                        isActive
-                          ? "text-accent bg-accent/10"
-                          : "text-foreground hover:bg-secondary"
-                      }`}
-                    >
-                      <item.icon className="w-4 h-4" />
-                      {item.label}
-                    </button>
-                  );
-                })}
-
+                {drawerMenuItems.map(renderMenuItem)}
+                <Separator className="my-2 bg-border" />
+                <p className="px-5 py-2 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Fitur Lainnya</p>
+                {drawerExtraItems.map(renderMenuItem)}
                 <Separator className="my-2 bg-border" />
 
-                {/* Dark Mode Toggle */}
+                {/* Dark Mode */}
                 <div className="flex items-center justify-between px-5 py-3">
                   <div className="flex items-center gap-3 text-sm font-medium text-foreground">
                     {darkMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
                     Mode Gelap
                   </div>
-                  <Switch
-                    checked={darkMode}
-                    onCheckedChange={setDarkMode}
-                    className="data-[state=checked]:bg-accent"
-                  />
+                  <Switch checked={darkMode} onCheckedChange={setDarkMode} className="data-[state=checked]:bg-accent" />
                 </div>
 
-                {/* Reset Data */}
+                {/* Reset */}
                 <button
                   onClick={() => handleNavigate("/profil")}
                   className="flex items-center gap-3 px-5 py-3 text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors"
@@ -107,7 +113,6 @@ const AppLayout = ({ children, onFabClick }: AppLayoutProps) => {
 
                 <Separator className="my-2 bg-border" />
 
-                {/* Join Channel */}
                 <a
                   href="https://whatsapp.com/channel/0029VbBjyjlJ93wa6hwSWa0p"
                   target="_blank"
@@ -143,16 +148,13 @@ const AppLayout = ({ children, onFabClick }: AppLayoutProps) => {
                 </button>
               );
             }
-
             const isActive = location.pathname === item.path;
             return (
               <button
                 key={item.path}
                 onClick={() => navigate(item.path)}
                 className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg transition-colors ${
-                  isActive
-                    ? "text-accent"
-                    : "text-muted-foreground hover:text-foreground"
+                  isActive ? "text-accent" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <item.icon className="w-5 h-5" />
